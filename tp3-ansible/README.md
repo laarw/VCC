@@ -1,0 +1,45 @@
+# TP3 - Ansible : Compte Rendu
+
+## Exercice 1 & 2 : Architecture, connexion et Inventaire
+
+**Inventaire des VM (adapté selon le DHCP) :**
+- `web01` : 192.168.122.46 (Ubuntu 24.04)
+- `db01` : 192.168.122.226 (Ubuntu 24.04)
+- `s301` : 192.168.122.169 (Ubuntu 24.04)
+
+**Test de connexion :**
+La commande `ansible all -m ping` retourne `"ping": "pong"` sur les 3 machines.
+
+**Questions de compréhension :**
+- *Pourquoi aucun agent Ansible ?* 
+  Ansible est "agentless" (sans agent). Il n'a pas besoin d'installer un logiciel spécifique sur les machines cibles. Il se contente d'utiliser le protocole SSH, qui est déjà installé par défaut sur la plupart des serveurs Linux.
+- *Pourquoi Python et SSH ?* 
+  SSH est utilisé pour le transport (établir la connexion sécurisée) et pour envoyer les instructions. Python est utilisé car les "modules" Ansible (les scripts qui font le travail) sont écrits en Python et ont besoin de l'interpréteur Python sur la machine cible pour s'exécuter.
+- *Quelle différence entre groupe et hôte ?* 
+  Un hôte est une machine spécifique (ex: web01). Un groupe est un ensemble d'hôtes (ex: webservers) qui permet d'appliquer des configurations communes à plusieurs machines en même temps.
+
+## Exercice 3 : Commandes ad hoc
+
+Nous avons exécuté plusieurs commandes ad hoc, notamment :
+- `ansible all -m ping`
+- `ansible all -m command -a "df -h"`
+- `ansible all -m package -a "name=git state=present" -b` (Résultat : `ok` ou `changed`)
+
+**Questions de compréhension :**
+- *Différence entre `command`, `package` et `file` ?*
+  - `command` exécute une commande shell basique sur la cible (ne gère pas les redirections).
+  - `package` est un module intelligent qui détecte le gestionnaire de paquets de l'OS (apt, dnf, yum) pour installer ou vérifier un logiciel.
+  - `file` gère les propriétés des fichiers et dossiers (création, permissions, propriétaire) de manière idempotente.
+
+## Exercice 4 : Premier playbook
+
+Le fichier `playbooks/common.yml` a été créé. Il installe `git`, `curl`, `vim`, crée le dossier `/opt/fsaccloud` et l'utilisateur `etudiant`.
+
+**Idempotence :**
+Lors de la première exécution, les tâches sont `changed`. Lors de la deuxième exécution, le résultat affiche `changed=0`, ce qui prouve que le playbook est idempotent (il ne fait rien si l'état est déjà correct).
+
+**Questions de compréhension :**
+- *Différence entre play et task ?* 
+  Un **play** (ou "jeu") est un ensemble de tâches appliquées à un groupe d'hôtes spécifique. Une **task** (tâche) est une action unique (comme installer un paquet ou créer un fichier) au sein d'un play.
+- *Que signifie `become` ?* 
+  `become: true` indique à Ansible d'utiliser l'élévation de privilèges (sudo) pour exécuter les tâches en tant que root.
