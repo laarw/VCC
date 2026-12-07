@@ -33,6 +33,8 @@
         src: ../templates/nginx.conf.j2
         dest: /etc/nginx/sites-available/fsaccloud.conf
         mode: '0644'
+        backup: true
+      notify: Recharger Nginx  # <-- LA LIGNE MAGIQUE ICI
 
     - name: Activer le site (lien symbolique)
       ansible.builtin.file:
@@ -40,7 +42,14 @@
         dest: /etc/nginx/sites-enabled/fsaccloud.conf
         state: link
 
-    - name: Recharger Nginx
+  handlers:
+    - name: Valider Nginx
+      ansible.builtin.command: nginx -t
+      changed_when: false
+      listen: Recharger Nginx
+
+    - name: Recharger le service Nginx
       ansible.builtin.service:
         name: nginx
         state: reloaded
+      listen: Recharger Nginx
