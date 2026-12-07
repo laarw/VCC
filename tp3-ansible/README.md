@@ -79,3 +79,16 @@ Le playbook `playbooks/web.yml` a été créé pour installer Nginx sur le group
 **Questions de compréhension :**
 - *Différence entre `started` et `enabled` ?*
   `state: started` démarre le service immédiatement (s'il ne tourne pas déjà). `enabled: true` configure le service pour qu'il démarre automatiquement à chaque redémarrage de la machine.
+
+## Exercice 8 : Templates Jinja2
+
+Les templates `templates/index.html.j2` et `templates/nginx.conf.j2` ont été créés, ainsi que les variables dans `inventory/group_vars/webservers.yml` (port 8080, nom de domaine, répertoire racine).
+
+Le playbook `web.yml` déploie ces templates et configure Nginx.
+
+**Résultat :**
+`curl -H "Host: fsaccloud.local" http://192.168.122.234:8080` affiche la page générée dynamiquement.
+
+**Questions de compréhension :**
+- *Pourquoi utiliser `template` plutôt que `copy` ?*
+  Le module `copy` copie un fichier tel quel. Le module `template` lit un fichier `.j2` et remplace les expressions `{{ variable }}` par les valeurs réelles avant d'envoyer le fichier sur la cible. C'est indispensable pour personnaliser les fichiers (IP, nom d'hôte, etc.).

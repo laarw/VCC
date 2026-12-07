@@ -16,8 +16,31 @@
         state: started
         enabled: true
 
-    - name: Déployer la page d'accueil
-      ansible.builtin.copy:
-        content: "<h1>Bienvenue sur FSACCloud</h1>"
-        dest: /var/www/html/index.html
+    - name: Créer le répertoire racine du site
+      ansible.builtin.file:
+        path: "{{ document_root }}"
+        state: directory
+        mode: '0755'
+
+    - name: Générer la page Web avec Jinja2
+      ansible.builtin.template:
+        src: ../templates/index.html.j2
+        dest: "{{ document_root }}/index.html"
         mode: '0644'
+
+    - name: Déployer la configuration Nginx
+      ansible.builtin.template:
+        src: ../templates/nginx.conf.j2
+        dest: /etc/nginx/sites-available/fsaccloud.conf
+        mode: '0644'
+
+    - name: Activer le site (lien symbolique)
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/fsaccloud.conf
+        dest: /etc/nginx/sites-enabled/fsaccloud.conf
+        state: link
+
+    - name: Recharger Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
