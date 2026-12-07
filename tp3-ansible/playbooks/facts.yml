@@ -1,0 +1,7 @@
+---
+- name: Afficher les variables et les facts
+  hosts: all
+  tasks:
+    - name: Afficher le nom du projet et la distribution
+      ansible.builtin.debug:
+        msg: "Le projet {{ project_name }} tourne sur {{ ansible_facts.distribution }} {{ ansible_facts.distribution_version }}"

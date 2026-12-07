@@ -43,3 +43,13 @@ Lors de la première exécution, les tâches sont `changed`. Lors de la deuxièm
   Un **play** (ou "jeu") est un ensemble de tâches appliquées à un groupe d'hôtes spécifique. Une **task** (tâche) est une action unique (comme installer un paquet ou créer un fichier) au sein d'un play.
 - *Que signifie `become` ?* 
   `become: true` indique à Ansible d'utiliser l'élévation de privilèges (sudo) pour exécuter les tâches en tant que root.
+
+## Exercice 5 : Variables et facts
+
+Le playbook `playbooks/facts.yml` a été créé. Il affiche le nom du projet (variable globale) et la distribution de l'OS (fact collecté par Ansible).
+
+**Questions de compréhension :**
+- *Différence entre variable et fact ?*
+  Une **variable** est une donnée définie manuellement par l'utilisateur (ex: `project_name: FSACCloud`). Un **fact** est une information collectée automatiquement par Ansible sur la machine cible (ex: la version du noyau, l'adresse IP, la distribution).
+- *Pourquoi externaliser ?*
+  Externaliser les variables (dans `group_vars` ou `host_vars`) permet de réutiliser le même playbook pour différents environnements (dev, prod) sans modifier le code. On sépare la logique (le playbook) des données (les variables).
