@@ -1,0 +1,19 @@
+---
+
+- name: Installer les outils de base
+  ansible.builtin.package:
+    name: [git, curl, vim]
+    state: present
+
+- name: Créer le répertoire du projet
+  ansible.builtin.file:
+    path: /opt/fsaccloud
+    state: directory
+    mode: '0755'
+
+- name: Créer un utilisateur
+  ansible.builtin.user:
+    name: etudiant
+    state: present
+    create_home: true
+    shell: /bin/bash

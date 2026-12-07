@@ -1,0 +1,12 @@
+---
+- name: Configuration de base sur tous les serveurs
+  hosts: all
+  become: true
+  roles:
+    - common
+
+- name: Configuration Web sur les serveurs web
+  hosts: webservers
+  become: true
+  roles:
+    - nginx

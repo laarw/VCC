@@ -1,0 +1,39 @@
+---
+- name: Installer Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Démarrer et activer Nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+
+- name: Créer le répertoire racine du site
+  ansible.builtin.file:
+    path: "{{ document_root }}"
+    state: directory
+    mode: '0755'
+
+- name: Générer la page Web avec Jinja2
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ document_root }}/index.html"
+    mode: '0644'
+
+- name: Déployer la configuration Nginx
+  ansible.builtin.template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/sites-available/fsaccloud.conf
+    mode: '0644'
+    backup: true
+  notify: Recharger Nginx
+
+- name: Activer le site (lien symbolique)
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/fsaccloud.conf
+    dest: /etc/nginx/sites-enabled/fsaccloud.conf
+    state: link
