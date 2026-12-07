@@ -67,3 +67,15 @@ Les playbooks `multiplatform.yml` et `loops.yml` ont été créés.
   Permet d'exécuter une tâche uniquement si une condition est vraie. C'est indispensable pour gérer des systèmes d'exploitation différents (ex: `apt` pour Debian, `dnf` pour RedHat) avec un seul playbook.
 - *Que représente `item` ?* 
   `item` est la variable spéciale qui contient l'élément courant de la liste lors d'une boucle `loop`. À chaque itération, `item` prend la valeur de l'élément suivant (ex: `dev01`, puis `dev02`, etc.).
+
+
+## Exercice 7 : Déployer Nginx
+
+Le playbook `playbooks/web.yml` a été créé pour installer Nginx sur le groupe `webservers` (web01) et déployer une page HTML personnalisée.
+
+**Résultat :**
+`curl http://192.168.122.46` retourne bien la page `<h1>Bienvenue sur FSACCloud</h1>`.
+
+**Questions de compréhension :**
+- *Différence entre `started` et `enabled` ?*
+  `state: started` démarre le service immédiatement (s'il ne tourne pas déjà). `enabled: true` configure le service pour qu'il démarre automatiquement à chaque redémarrage de la machine.
