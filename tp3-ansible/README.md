@@ -92,3 +92,16 @@ Le playbook `web.yml` déploie ces templates et configure Nginx.
 **Questions de compréhension :**
 - *Pourquoi utiliser `template` plutôt que `copy` ?*
   Le module `copy` copie un fichier tel quel. Le module `template` lit un fichier `.j2` et remplace les expressions `{{ variable }}` par les valeurs réelles avant d'envoyer le fichier sur la cible. C'est indispensable pour personnaliser les fichiers (IP, nom d'hôte, etc.).
+
+## Exercice 11 : PostgreSQL et Vault
+
+Le playbook `playbooks/database.yml` installe PostgreSQL sur `db01` et crée la base `fsaccloud` avec l'utilisateur `fsacapp`. Le mot de passe de l'utilisateur est stocké de manière chiffrée dans `inventory/group_vars/dbservers/vault.yml` via Ansible Vault.
+
+**Résultat :**
+Les commandes `sudo -u postgres psql -c "\l"` et `\du` confirment la création de la base et de l'utilisateur.
+
+**Questions de compréhension :**
+- *Pourquoi ne pas utiliser `postgres` pour une application ?*
+  Le compte `postgres` est le superutilisateur de la base de données. S'il est compromis, toute la base est compromise. Un compte applicatif (comme `fsacapp`) a des droits limités (pas de création de base, pas de superutilisateur), ce qui limite les dégâts en cas de faille.
+- *Pourquoi Vault et `no_log` ?*
+  Vault chiffre le mot de passe sur le disque (dans le code source), empêchant quiconque lit le fichier de le voir en clair. `no_log: true` empêche Ansible d'afficher le mot de passe dans les logs de sortie lors de l'exécution du playbook.

@@ -1,0 +1,34 @@
+---
+- name: Déployer PostgreSQL
+  hosts: dbservers
+  become: true
+  tasks:
+    - name: Installer PostgreSQL et python3-psycopg2
+      ansible.builtin.apt:
+        name:
+          - postgresql
+          - python3-psycopg2
+        state: present
+        update_cache: true
+
+    - name: Démarrer et activer PostgreSQL
+      ansible.builtin.service:
+        name: postgresql
+        state: started
+        enabled: true
+
+    - name: Créer la base FSACCloud
+      become_user: postgres
+      become_flags: '-i'   # <--- LIGNE AJOUTÉE ICI
+      community.postgresql.postgresql_db:
+        name: fsaccloud
+        state: present
+
+    - name: Créer le compte applicatif
+      become_user: postgres
+      become_flags: '-i'   # <--- LIGNE AJOUTÉE ICI
+      community.postgresql.postgresql_user:
+        name: fsacapp
+        password: "{{ vault_db_password }}"
+        role_attr_flags: NOSUPERUSER,NOCREATEDB,NOCREATEROLE
+      no_log: true
