@@ -1,0 +1,19 @@
+vms:
+  - name: bd2c-web
+    hostname: web01
+    os: ubuntu24.04
+    cpu: 2
+    ram: 2048
+    profile: web
+  - name: bd2c-db
+    hostname: db01
+    os: ubuntu24.04
+    cpu: 2
+    ram: 3072
+    profile: database
+  - name: bd2c-admin
+    hostname: admin01
+    os: ubuntu24.04
+    cpu: 2
+    ram: 2048
+    profile: admin

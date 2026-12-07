@@ -1,0 +1,14 @@
+# Fichiers lourds
+*.qcow2
+*.iso
+
+# Environnements Python
+.venv/
+__pycache__/
+
+# Fichiers générés
+tp2/output/*/user-data
+tp2/output/*/meta-data
+
+# Fichiers système
+.DS_Store

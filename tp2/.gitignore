@@ -1,0 +1,4 @@
+output/*/seed-*.iso
+*.qcow2
+.venv/
+__pycache__/

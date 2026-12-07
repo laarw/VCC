@@ -1,0 +1,4 @@
+packages:
+  - mariadb-sever
+service: mariadb
+role: db

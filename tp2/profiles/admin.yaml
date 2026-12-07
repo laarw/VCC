@@ -1,0 +1,7 @@
+packages:
+  - htop
+  - curl
+  - net-tools
+  - tmux
+service: none
+role: admin

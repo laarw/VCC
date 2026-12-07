@@ -1,0 +1,23 @@
+#cloud-config
+hostname: {{ hostname }}
+manage_etc_hosts: true
+users:
+  - default
+  - name: etudiant
+    shell: /bin/bash
+    groups: [sudo]
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - {{ ssh_public_key }}
+ssh_pwauth: false
+package_update: true
+packages:
+{% for pkg in packages %}
+  - {{ pkg }}
+{% endfor %}
+runcmd:
+  - [sh, -c, 'echo "role={{ role }}" > /etc/vm-role']
+{% if service != 'none' %}
+  - [sh, -c, 'systemctl enable --now {{ service }}']
+{% endif %}
