@@ -53,3 +53,17 @@ Le playbook `playbooks/facts.yml` a été créé. Il affiche le nom du projet (v
   Une **variable** est une donnée définie manuellement par l'utilisateur (ex: `project_name: FSACCloud`). Un **fact** est une information collectée automatiquement par Ansible sur la machine cible (ex: la version du noyau, l'adresse IP, la distribution).
 - *Pourquoi externaliser ?*
   Externaliser les variables (dans `group_vars` ou `host_vars`) permet de réutiliser le même playbook pour différents environnements (dev, prod) sans modifier le code. On sépare la logique (le playbook) des données (les variables).
+
+## Exercice 6 : Conditions et boucles
+
+Les playbooks `multiplatform.yml` et `loops.yml` ont été créés.
+
+**Résultats :**
+- La tâche `apt` s'exécute sur Ubuntu, la tâche `dnf` est marquée `skipped` (ignorée).
+- La boucle `loop` a permis de créer les utilisateurs `dev01`, `dev02` et `admin01` sur les 3 machines.
+
+**Questions de compréhension :**
+- *Pourquoi utiliser `when` ?* 
+  Permet d'exécuter une tâche uniquement si une condition est vraie. C'est indispensable pour gérer des systèmes d'exploitation différents (ex: `apt` pour Debian, `dnf` pour RedHat) avec un seul playbook.
+- *Que représente `item` ?* 
+  `item` est la variable spéciale qui contient l'élément courant de la liste lors d'une boucle `loop`. À chaque itération, `item` prend la valeur de l'élément suivant (ex: `dev01`, puis `dev02`, etc.).
