@@ -105,3 +105,10 @@ Les commandes `sudo -u postgres psql -c "\l"` et `\du` confirment la création d
   Le compte `postgres` est le superutilisateur de la base de données. S'il est compromis, toute la base est compromise. Un compte applicatif (comme `fsacapp`) a des droits limités (pas de création de base, pas de superutilisateur), ce qui limite les dégâts en cas de faille.
 - *Pourquoi Vault et `no_log` ?*
   Vault chiffre le mot de passe sur le disque (dans le code source), empêchant quiconque lit le fichier de le voir en clair. `no_log: true` empêche Ansible d'afficher le mot de passe dans les logs de sortie lors de l'exécution du playbook.
+
+## Exercice 12 : MinIO (Stockage objet S3)
+
+Un rôle `minio` complet a été créé avec les binaires `minio` et `mc`, les templates systemd, et les variables par défaut.
+
+**Résultat :**
+Le service MinIO est actif sur `s301` (ports 9000 et 9001). La commande `curl http://localhost:9000/minio/health/live` retourne un code 200.
