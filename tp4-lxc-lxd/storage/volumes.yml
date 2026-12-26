@@ -1,0 +1,13 @@
+pool: default
+volumes:
+  - name: data
+    usage: test de persistance
+    path: /data
+  - name: pgdata
+    service: PostgreSQL
+    path: /var/lib/postgresql
+    owner: postgres
+  - name: miniodata
+    service: MinIO
+    path: /srv/minio/data
+    owner: utilisateur du service MinIO (rôle TP3)
