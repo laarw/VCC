@@ -1,0 +1,4 @@
+product: mongodb
+name: ct-x
+profile: small
+image: ubuntu:24.04

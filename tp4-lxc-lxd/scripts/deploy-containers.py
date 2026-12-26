@@ -92,6 +92,11 @@ def main():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--request":
+        from catalog import run
+        run(sys.argv[2], lxc, instances, deploy, get_ip)
+    elif len(sys.argv) > 1:
+        sys.exit("Usage : deploy-containers.py [--request fichier.yml]")
     try:
         main()
     except subprocess.CalledProcessError as e:

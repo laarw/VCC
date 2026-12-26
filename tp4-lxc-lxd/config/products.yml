@@ -1,0 +1,5 @@
+products:
+  ubuntu:     {group: standard}
+  nginx:      {group: webservers, volume_path: /var/www/fsaccloud}
+  postgresql: {group: dbservers, volume_path: /var/lib/postgresql}
+  minio:      {group: objectstorage, volume_path: /srv/minio/data}

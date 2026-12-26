@@ -1,0 +1,4 @@
+product: postgresql
+name: ct-pg-demo
+profile: medium
+image: ubuntu:24.04
