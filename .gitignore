@@ -15,3 +15,4 @@ tp2/output/*/meta-data
 
 tp3-ansible/roles/minio/files/minio
 tp3-ansible/roles/minio/files/mc
+*.license

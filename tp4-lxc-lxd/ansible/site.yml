@@ -1,0 +1,13 @@
+---
+- hosts: all
+  become: true
+  roles: [common]
+- hosts: webservers
+  become: true
+  roles: [nginx]
+- hosts: dbservers
+  become: true
+  roles: [postgresql]
+- hosts: objectstorage
+  become: true
+  roles: [minio]

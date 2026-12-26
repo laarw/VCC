@@ -1,2 +1,59 @@
 ---
-# tasks file for roles/postgresql
+- name: Installer PostgreSQL (Ubuntu)
+  ansible.builtin.apt:
+    name: [postgresql, acl]
+    update_cache: true
+  when: ansible_facts['os_family'] == 'Debian'
+
+- name: Installer PostgreSQL (Rocky)
+  ansible.builtin.dnf:
+    name: [postgresql-server, acl]
+  when: ansible_facts['os_family'] == 'RedHat'
+
+- name: Donner le volume à postgres (Ubuntu)
+  ansible.builtin.file:
+    path: /var/lib/postgresql
+    state: directory
+    owner: postgres
+    group: postgres
+    mode: '0755'
+  when: ansible_facts['os_family'] == 'Debian'
+
+- name: Initialiser la base (Rocky)
+  ansible.builtin.command: postgresql-setup --initdb
+  args:
+    creates: /var/lib/pgsql/data/PG_VERSION
+  when: ansible_facts['os_family'] == 'RedHat'
+
+- name: Démarrer PostgreSQL
+  ansible.builtin.service:
+    name: postgresql
+    state: started
+    enabled: true
+
+- name: Vérifier le rôle et la base
+  ansible.builtin.command:
+    argv: [psql, -tAc, "{{ item }}"]
+    chdir: /tmp
+  loop:
+    - "SELECT 1 FROM pg_roles WHERE rolname='{{ postgresql_user }}'"
+    - "SELECT 1 FROM pg_database WHERE datname='{{ postgresql_db }}'"
+  become_user: postgres
+  register: pg_checks
+  changed_when: false
+
+- name: Créer l'utilisateur SQL
+  ansible.builtin.command:
+    cmd: psql -v ON_ERROR_STOP=1
+    chdir: /tmp
+    stdin: "CREATE ROLE {{ postgresql_user }} LOGIN PASSWORD '{{ vault_db_password | replace(\"'\", \"''\") }}';"
+  become_user: postgres
+  when: pg_checks.results[0].stdout != '1'
+  no_log: true
+
+- name: Créer la base
+  ansible.builtin.command:
+    argv: [createdb, -O, "{{ postgresql_user }}", "{{ postgresql_db }}"]
+    chdir: /tmp
+  become_user: postgres
+  when: pg_checks.results[1].stdout != '1'

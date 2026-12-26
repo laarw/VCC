@@ -30,6 +30,16 @@
   loop: [minio, mc]
   notify: Redémarrer MinIO
 
+- name: Copier la licence MinIO
+  ansible.builtin.copy:
+    src: minio.license
+    dest: /etc/minio.license
+    owner: minio
+    group: minio
+    mode: '0600'
+  no_log: true
+  notify: Redémarrer MinIO
+
 - name: Déployer le fichier d'environnement
   ansible.builtin.template:
     src: minio.env.j2

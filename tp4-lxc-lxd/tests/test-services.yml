@@ -1,0 +1,25 @@
+---
+- name: Test Nginx
+  hosts: webservers
+  gather_facts: false
+  tasks:
+    - ansible.builtin.uri:
+        url: "http://{{ ansible_host }}:8080/"
+        status_code: 200
+      delegate_to: localhost
+
+- name: Test PostgreSQL
+  hosts: dbservers
+  gather_facts: false
+  tasks:
+    - ansible.builtin.command: pg_isready
+      changed_when: false
+
+- name: Test MinIO
+  hosts: objectstorage
+  gather_facts: false
+  tasks:
+    - ansible.builtin.uri:
+        url: "http://{{ ansible_host }}:9000/minio/health/live"
+        status_code: 200
+      delegate_to: localhost
